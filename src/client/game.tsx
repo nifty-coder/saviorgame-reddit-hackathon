@@ -640,8 +640,8 @@ export const Game = () => {
   const [initData, setInitData] = useState<InitDataResponse | null>(null);
   const [gameState, setGameState] = useState<GameState | null>(null);
   const [activeModal, setActiveModal] = useState<
-    'gambit_select' | 'debrief' | 'leaderboard' | 'drop_beacon' | 'how_to_play' | null
-  >('gambit_select');
+    'welcome' | 'gambit_select' | 'debrief' | 'leaderboard' | 'drop_beacon' | 'how_to_play' | null
+  >('welcome');
   const [activeAbility, setActiveAbility] = useState<
     'vault' | 'knife' | 'repulsor' | null
   >(null);
@@ -1337,7 +1337,7 @@ ${gridVisual}`;
   const directive = initData?.directive;
 
   return (
-    <div className="flex relative flex-col justify-between items-center w-full h-full max-h-screen bg-[#080c11] text-slate-100 p-2 sm:p-3 overflow-hidden select-none">
+    <div className="savior-game flex relative flex-col justify-between items-center w-full h-full max-h-screen text-slate-100 p-2 sm:p-3 overflow-hidden select-none">
       {toastMessage && (
         <div className="absolute top-12 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-amber-400/80 text-amber-300 font-mono text-xs px-4 py-2 rounded-lg shadow-xl shadow-black/80 flex items-center gap-2">
           <span>⚡</span>
@@ -1346,17 +1346,21 @@ ${gridVisual}`;
       )}
 
       {/* TOP TACTICAL HUD BAR */}
-      <header className="w-full max-w-md flex justify-between items-center border-b border-slate-800 pb-1 z-10 shrink-0">
+      <header className="savior-game-header w-full max-w-md flex justify-between items-center pb-1 z-10 shrink-0">
         <div className="flex items-center gap-2">
-          <span className="font-mono font-black text-sm tracking-wider text-amber-400">
+          <span className="savior-game-title font-black text-sm text-amber-400">
             SAVIOR
           </span>
           <span className="text-[10px] font-mono text-slate-400 bg-slate-800/80 px-1.5 py-0.5 rounded">
             {gameState.map.dateStr}
           </span>
-          <span className="text-[9px] font-mono text-cyan-400/80 bg-slate-900 border border-cyan-800/60 px-1 py-0.5 rounded">
-            v1.2.0-coop
-          </span>
+          <button
+            onClick={() => setActiveModal('how_to_play')}
+            className="text-[10px] font-mono text-cyan-300 bg-slate-900 border border-cyan-700 px-2 py-1 rounded hover:bg-slate-800 cursor-pointer"
+            aria-label="How to play Savior"
+          >
+            ? Help
+          </button>
         </div>
 
         <div className="flex items-center gap-2.5">
@@ -1408,7 +1412,7 @@ ${gridVisual}`;
       </header>
 
       {/* SQUAD CO-OP DIRECTIVE & ORACLE MINI BAR */}
-      <div className="w-full max-w-md my-0.5 px-2 py-0.5 bg-slate-900/70 border border-slate-800/80 rounded flex justify-between items-center text-[10px] font-mono shrink-0">
+      <div className="savior-game-squad w-full max-w-md my-0.5 px-2 py-0.5 rounded flex justify-between items-center text-[10px] font-mono shrink-0">
         <div className="flex items-center gap-1.5 truncate">
           <span className="text-cyan-400 font-semibold">🤝 SQUAD:</span>
           <span className="text-slate-300 truncate">
@@ -1427,7 +1431,7 @@ ${gridVisual}`;
         <canvas
           ref={canvasRef}
           onClick={onCanvasClick}
-          className="w-full h-full rounded-lg border border-slate-800 shadow-2xl shadow-black cursor-crosshair touch-none"
+          className="savior-game-canvas w-full h-full rounded-lg shadow-2xl shadow-black cursor-crosshair touch-none"
         />
 
         {activeAbility && (
@@ -1457,7 +1461,7 @@ ${gridVisual}`;
       </div>
 
       {/* TACTICAL LOADOUT DOCK & D-PAD CONTROLS */}
-      <footer className="w-full max-w-md flex flex-col gap-1.5 pt-1 border-t border-slate-800 shrink-0">
+      <footer className="savior-game-controls w-full max-w-md flex flex-col gap-1.5 pt-1 shrink-0">
         <div className="grid grid-cols-4 gap-1">
           {/* Card 1: Vault */}
           <button
@@ -1542,32 +1546,63 @@ ${gridVisual}`;
         <div className="flex items-center justify-center gap-2 pb-0.5">
           <button
             onClick={() => handleMove('left')}
-            className="w-12 h-7 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
+            aria-label="Move left"
+            className="w-12 h-10 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
           >
             ◀
           </button>
           <div className="flex flex-col gap-1">
             <button
               onClick={() => handleMove('up')}
-              className="w-12 h-7 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
+              aria-label="Move up"
+              className="w-12 h-10 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
             >
               ▲
             </button>
             <button
               onClick={() => handleMove('down')}
-              className="w-12 h-7 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
+              aria-label="Move down"
+              className="w-12 h-10 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
             >
               ▼
             </button>
           </div>
           <button
             onClick={() => handleMove('right')}
-            className="w-12 h-7 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
+            aria-label="Move right"
+            className="w-12 h-10 rounded bg-slate-900 border border-slate-700 active:bg-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center cursor-pointer shadow"
           >
             ▶
           </button>
         </div>
       </footer>
+
+      {activeModal === 'welcome' && (
+        <div className="absolute inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3">
+          <div className="w-full max-w-sm bg-slate-900 border border-emerald-500/60 rounded-xl p-4 shadow-2xl font-mono">
+            <span className="text-[10px] uppercase tracking-widest text-emerald-400">Today&apos;s mission</span>
+            <h2 className="text-lg font-bold text-white mt-1">Reach the green portal</h2>
+            <p className="text-xs text-slate-300 mt-2 leading-relaxed">
+              Move with the arrows. Grab at least one golden food chest to unlock the exit, then reach the green portal before your stamina runs out.
+            </p>
+            <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+              Each step costs 1 stamina. Avoid red Hunters and their sightlines. Tap ? Help anytime for abilities and map rules.
+            </p>
+            <button
+              onClick={() => setActiveModal(null)}
+              className="w-full mt-4 py-2.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs uppercase cursor-pointer"
+            >
+              Start mission
+            </button>
+            <button
+              onClick={() => setActiveModal('gambit_select')}
+              className="w-full mt-2 py-2 text-xs text-amber-300 hover:text-amber-200 cursor-pointer"
+            >
+              Choose an optional bonus challenge
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* MODAL: SQUAD BEACON DEPLOYMENT */}
       {activeModal === 'drop_beacon' && (
